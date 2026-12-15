@@ -33,6 +33,16 @@
 .inn .address{margin-top:auto}.inn .links{margin:0;padding:0}.inn:first-child{border-top:4px solid var(--pine);padding-top:18px}.inn .fine{font-size:13px}.inn h3{line-height:1.5}.bill td:nth-child(2){white-space:nowrap;font-weight:600}.bill td:last-child{color:#49645f;font-size:14px}.bill tfoot tr:first-child td{color:white}
 .foodcard,.wearcard{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:20px 22px}.foodcard h3,.wearcard h3{font-size:19px}.foodcard p,.wearcard p{font-size:14px;color:#385753;line-height:1.7}.foodcard .place{font-weight:600;color:var(--ink)}.foodcard small,.wearcard small{margin-top:auto;padding-top:5px;line-height:1.6}
 .redbook{color:#a13b2b}.links a{line-height:1.8}.links a:focus-visible{outline-offset:2px}.wearcard{border-top:4px solid #85aba1}.wearcard:nth-child(2){border-top-color:#bd7450}.wearcard:nth-child(3){border-top-color:var(--pine)}
+#prep label{display:flex;align-items:flex-start;gap:11px;padding:12px 0;cursor:pointer;font-size:14px;line-height:1.65}
+#prep label+label{border-top:1px solid var(--rule)}
+#prep input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--pine);cursor:pointer}
+#prep label b{display:block;color:var(--pine)}
+#prep input:checked+span b{color:var(--sub);text-decoration:line-through}
+#prep small{color:var(--sub);font-size:13px}
+#check .between{align-items:baseline;flex-wrap:wrap;gap:6px}
+#prepCount{font-variant-numeric:tabular-nums}
+#luggage p{margin:7px 0 0}
+#luggage .links{margin-top:10px}
 @media(max-width:980px){.overview>a{padding:0 14px}.overview strong{font-size:16px}.overview small{font-size:12px}.overview .amount{font-size:30px}.foodcard,.wearcard{padding:16px}.wearcard:last-child{grid-column:1/-1}}
 @media(max-width:780px){.overview{grid-template-columns:1fr 1fr;padding:0}.overview>a{padding:13px 16px}.overview>a:nth-child(odd){border-left:0}.overview>a:nth-child(n+3){border-top:1px solid #e1f1e23a}.nearby{order:3;margin-top:15px}.today{gap:0}.title:has(.pill){display:flex;align-items:flex-end;justify-content:space-between}.title .pill{margin:0;white-space:nowrap}}
 @media(max-width:610px){.overview{margin-top:-18px;border-radius:13px}.overview>a{padding:11px 12px;min-width:0}.overview strong{font-size:15px}.overview .amount{font-size:26px}.overview span{font-size:12px}.overview small{font-size:11.5px}.nearby{padding:13px 13px 6px}.bill th:first-child{width:21%}.bill th:nth-child(2){width:22%}.bill td:last-child,.bill th{font-size:13px}.bill tfoot strong{font-size:17px}.title .pill{font-size:12px}.maphint{gap:10px}.inn:first-child{padding-top:13px}.foodcard,.wearcard{gap:6px}.navwrap .logo{gap:5px}.navwrap nav{gap:clamp(8px,3vw,14px)}.mast:before{background:linear-gradient(164deg,#deeae6 15%,#e5efebd9 31%,transparent 66%)}.links{gap:5px 14px}.pricebar{text-align:left}#days{margin-top:25px}}
@@ -65,7 +75,7 @@
 <a href="#stay"><span>两间双床 · 三晚</span><strong>漫心府 ＋ 汉庭</strong><small>牯岭镇两晚，九江站一晚</small></a>
 </section>
 <section id="days" class="section">
-<div class="title"><div><span class="sec">01　｜　每天怎么走</span><h2>四天行程与地图</h2></div><span class="pill">往返高铁<span class="counter"> · 去程庐山站，回程九江站</span></span></div>
+<div class="title"><div><span class="sec">01　｜　每天怎么走</span><h2>四天行程与地图</h2></div><a class="pill" href="#check">行前清单<span class="counter"> · 订票与接送</span> ↓</a></div>
 <div class="panel"><div class="daybar" id="daybar" role="group" aria-label="选择日期"></div>
 <div id="trip"></div>
 <div class="metaRow"><button id="prev">← 前一天</button><span id="indexDay"></span><button id="next">后一天 →</button></div>
@@ -73,17 +83,21 @@
 <div id="printall"></div>
 <noscript><p>请在启用 JavaScript 的浏览器中打开此页，查看互动地图和每日行程。</p></noscript>
 
-<section id="bill" class="section"><div class="title"><div><span class="sec">02　｜　一起算旅费</span><h2>四个人的高铁预算</h2></div><p>全程人民币估算，四位成人全票。按漫心府两晚、汉庭一晚计算，每晚两间双床房。</p></div>
+<section id="bill" class="section"><div class="title"><div><span class="sec">02　｜　一起算旅费</span><h2>四个人的高铁预算</h2></div><p>按四位成人、漫心府两晚、汉庭一晚估算，每晚两间双床房。索道按能跨日使用的往返票计算，购票前须确认。</p></div>
 <div class="panel"><table class="bill" aria-label="高铁行程四人费用"><thead><tr><th>项目</th><th>四人合计</th><th>费用说明</th></tr></thead><tbody id="rows"></tbody><tfoot id="totals"></tfoot></table></div>
-<p class="explain">港铁车费按每 1 港元预留 0.90 元人民币，合计取整。用车和餐费按估算计入，酒店接送按已约到计算。酒店为两间含税价，未含餐。费用从东涌站集合算到回站，不含购物、保险或添购冬装。</p>
-<div class="note chips"><b>只余 8 元</b>临时加车、票价或房价变动都可能超出一万元。若想留些余量，山上两晚换成全季精选双床，四人约 <strong>9,712 元</strong>，车次不变。<a href="#stay">比较三家酒店服务 ↓</a></div>
+<p class="explain">港铁按每 1 港元折合 0.90 元人民币估算，合计取整。酒店为两间含税价，未含餐。打车和餐费为预留金额，未计额外接送费、行李运送费、购物、保险和冬装。费用从东涌站集合算到回站。</p>
+<div class="note chips" id="fareOptions"><b>保留漫心府，省 100 元</b>上山买 75 元单程索道票，另选 90 元观光车票，含北门大巴下山。四人约 <strong id="busTotal"></strong>，只余 8 元。<br><b>保留往返索道，省 280 元</b>山上两晚换全季，四人约 <strong id="jiTotal"></strong>。<a href="#stay">比较酒店服务 ↓</a><br><b>往返票不能跨日时</b>分开买上行 75 元、下行 65 元，另买山上观光车票。住漫心府的四人总额约 <strong id="singleTotal"></strong>。</div>
 <div class="links chips"><a href="https://www.12306.cn/" target="_blank">铁路 12306 购票 ↗</a><a href="https://www.highspeed.mtr.com.hk/sc/guide/process-departure.html" target="_blank">西九龙乘车流程 ↗</a><a href="https://www.mtr.com.hk/ch/customer/tickets/octopus_fares.html" target="_blank">港铁行程指南 ↗</a></div>
 </section>
 
 <section class="section" id="stay"><div class="title"><div><span class="sec">03　｜　华住旗下酒店</span><h2>住哪里，酒店能帮什么忙</h2></div><p>三家门店的携程及 Trip.com 政策都写明接待所有国家和地区的旅客，包括香港旅客。尚未致电，也没有预订。</p></div>
 <div id="hotels" class="grid3"></div>
-<div class="note hotelIntro"><b>25 日退房后怎么拿行李</b>09:40 把箱子寄存在漫心府，随身带证件和贵重物品。请前台确认能否送四人到运管所观光车站，下午 15:00 再到牯岭街接你们回酒店。记下上车位置和联系电话。退房后若不能接送，就提早自行回店。15:30 前取好行李，前往当天指定的下山车站。</div>
-<p class="explain">12 月 22 日致电所选山上酒店，说明四人的入住证件，确认供暖、寄存期限及接车点。住漫心府可先约 23 日傍晚在索道上站接车。预订时选 2 间、4 成人，逐间核对双床和是否有窗。房价及免费取消期限均来自 12 月 14 日查询，具体以所选订单为准。</p>
+<div class="note hotelIntro" id="luggage"><b>25 日退房后，行李能直接送到索道上站吗？</b>
+<p>有住客在离店当天请漫心府把寄存的箱子送到山上索道口，省去了折返酒店的路程。前台能否送行李、退房后能否继续接送四个人，要分开确认。</p>
+<p><b>22 日打电话时可以这样问</b>“我们四个人，25 日上午退房，下午三点半想在索道上站取行李。能先把行李寄存在前台，下午送到索道上站吗？如果要自己取，能从牯岭街接我们回店，再送人和行李去上站吗？要提前多久约车，有没有费用？”</p>
+<p><b>25 日早上再确认</b>记下交接位置、时间、件数和联系电话。未约好送行李就从牯岭街提前回店取，接送也没约到时请前台指路，留足步行和等车时间。</p>
+<div class="links"><a href="tel:+867928293888">漫心府前台 +86 792 8293888</a><a href="https://you.ctrip.com/asks/detail?askId=18385485" target="_blank" rel="noopener noreferrer">携程 · 退房后送行李问答 ↗</a><a href="https://hk.trip.com/hotels/lushan-city-hotel-detail-120040725/manxin-mansion-lushan-guling-guan-yun/" target="_blank" rel="noopener noreferrer">Trip.com · 11 月 17 日住客评价 ↗</a></div></div>
+<p class="explain">22 日联系所选酒店，核对四人的入住证件、供暖与寄存期限。住漫心府可先约 23 日 16:30–17:00 在索道上站接车。预订时选 2 间、4 成人，逐间核对双床和窗户。房价和取消期限为 12 月 14 日查询记录，以实际订单为准。</p>
 </section>
 <section class="section" id="food"><div class="title"><div><span class="sec">04　｜　牯岭镇与九江市区</span><h2>沿途餐厅与小吃</h2></div><p>先看附近地标，再点高德导航。每家都配了小红书到店笔记，手机点“App 打开”，电脑网页可能需要扫码。<a href="#days">回到当天路线 ↑</a></p></div>
 <div class="grid3" id="restaurants"></div></section>
@@ -94,17 +108,22 @@
 </section>
 <section class="section" id="posts"><div class="title"><div><span class="sec">06　｜　小红书点点与实游笔记</span><h2>酒店和交通的实地体验</h2></div><p>点点提供了初步线索，每篇另看过原文。餐厅和穿搭的笔记就在<a href="#food">餐厅</a>、<a href="#wear">穿衣</a>各栏。网页原文可能要求登录或扫码，手机可选 App 打开。</p></div>
 <div class="panel nbox" id="notes"></div></section>
-<section class="section" id="check"><div class="title"><div><span class="sec">07　｜　订票与后备路线</span><h2>先锁定车票，再订可退房</h2></div></div>
+<section class="section" id="check"><div class="title"><div><span class="sec">07　｜　订票与后备路线</span><h2>从订票到下山</h2></div><a class="pill" href="#days">回到行程 ↑</a></div>
 <div class="grid2">
-<article class="panel box"><h3>四个人一起核对</h3><ul>
-<li><b>先查每一段的四张票。</b> 23 日去程在深圳北换乘 45 分钟、南昌西换乘 42 分钟，到庐山站。26 日从九江站回港，在深圳北换乘 50 分钟。每段分开确认，不保证有四个连座。</li>
-<li><b>再订两间双床房。</b> 选可取消的方案，预留一笔临时改票或改住宿的费用。山上酒店需提前一天电话联系。</li>
-<li><b>进山前实名预约。</b> 建议 22 日在微信或支付宝搜“一机游庐山”，选 23 日首次入园，买四张成人票。再到“庐山门票预订”里的“文博场馆预约”，另约 25 日上午免费通票进美庐。回乡证若无法在线核验，先向景区确认人工协助地点和所需材料。</li>
-<li><b>临行再查。</b> 22 日看路况和退订截止时间。每天早晨确认上下山车、开放步道、观光车线路及下山集合点。四人尽量每人一只小背包，方便寄存和拼一辆车。</li></ul></article>
+<article class="panel box" id="prep"><div class="between"><h3>四人行前清单</h3><span class="pill" id="prepCount" aria-live="polite"></span></div>
+<label><input type="checkbox" value="trains"><span><b>现在 · 查齐五段高铁票和证件</b>23 日去程深圳北、南昌西分别留 45 和 42 分钟，26 日回程深圳北留 50 分钟。逐段确认四人已出票，核对回乡证原件和有效期。</span></label>
+<label><input type="checkbox" value="rooms"><span><b>现在 · 订好三晚双床房</b>23–25 日漫心府，25–26 日九江站汉庭。每晚两间，记下取消期限。</span></label>
+<label><input type="checkbox" value="entry"><span><b>有票就约 · 23 日首次入园</b>微信或支付宝搜“一机游庐山”，实名买四张成人通票，保存购票码。回乡证核验遇阻可找索道下站综合服务窗口。</span></label>
+<label><input type="checkbox" value="meilu"><span><b>22 日 · 另约 25 日上午美庐</b>在“一机游庐山”选“庐山门票预订 → 文博场馆预约”，确认四人免费通票预约成功，保存预约码。</span></label>
+<label><input type="checkbox" value="hotel"><span><b>22 日 · 约接车，问清退房后送行李</b>23 日约索道上站接四人，25 日问能否把箱子送到同一站。核对件数、时间、交接点和费用。</span></label>
+<label><input type="checkbox" value="tickets"><span><b>23 日 · 在索道下站选交通票</b>先问能否 23 日上、25 日下，再选往返或单程。走索道往返，另买 70 元山上观光车票。保留车票及核验凭证。</span></label>
+<label><input type="checkbox" value="departure"><span><b>25 日早上 · 确认下山安排</b>查索道、北门公路和步道开放情况，再与前台确认行李交接。若要回店自取，提早结束游览。</span></label>
+<small id="prepHint">勾选只保存在当前浏览器，不能代替购票或预约。</small></article>
 <article class="panel box"><h3>雾大、结冰或排长队时</h3>
 <p><b>山路开放但能见度差</b>　24 日保留如琴湖和花径的开放平路。25 日先逛已预约的美庐，芦林湖与含鄱口按路况二选一。没预约上就看别墅外观和正街。</p>
 <p><b>23 日上山索道停运或赶不上</b>　出庐山站前先打景区电话，确认南门游客换乘中心还有上山大巴再去，告诉酒店接车地点有变。</p>
-<p><b>25 日北门公路停运</b>　先确认交通索道运行，再安排从上站乘索道下山。到下站后可打车或查 57 路往九江站。先问原票能否退改，新增车费另计。</p>
+<p><b>25 日索道停运或改坐大巴</b>　先确认北门公路通行、乘车点和末班，再联系酒店更改行李交接地点。拿齐行李后乘景区大巴到北门换乘中心，约 45 分钟，再打车到九江站旁的汉庭。已买票先问退改或补差价。</p>
+<p><b>选大巴时怎么买票</b>　索道只买上行 75 元。90 元观光车票含山上游览及公路上下山各一次。已买 70 元山上票就问能否补下山段，别重复买两种通票。</p>
 <p><b>上下山都停</b>　还没上山就留在九江，改走甘棠公园、李公堤和大中路，先联系酒店改期。已经在山上就听从景区安排，不步行抢下山。最后一晚安排在九江站旁，减少返程当天堵在山上的风险。</p>
 <div class="links chips"><a href="tel:4009006162">庐山旅游咨询 400-900-6162</a><a href="#stay">查看酒店电话 ↑</a></div></article>
 </div>
@@ -138,7 +157,7 @@ $('trainRefs').innerHTML=trainUrls.map(([l,u])=>link(u,l)).join('');
 const hotels=[
  {id:'ht',c:80891746,tag:'12 月 25–26 日 · 九江站旁',name:'汉庭九江火车站广场店',address:'濂溪区长虹大道 528 号',tel:'0792-8153399',cost:413,unit:'两间一晚',room:'双床房 · 有窗 · 两张 1.2 米床',text:'下山当天住在九江站旁。次日去老街可以轻装出发，再回店取行李去车站。',services:[['寄存','提供免费行李寄存。退房时问清领取地点，11:30 从老街出发回酒店取箱子。'],['店内','24 小时前台、洗衣房。需要洗衣时先问烘干设备和可用时段。'],['到店','按九江站广场方向找酒店。行程按步行往返车站计算。']],time:'12:00 后入住 · 12:00 前退房',cancel:'24 日 23:00 前可免费取消',dates:[25,26]},
  {id:'ji',c:130844450,tag:'山上备选 · 可替换漫心府两晚',name:'全季庐山牯岭街如琴湖店',address:'牯岭镇大林路 93 号',tel:'0792-8299996',cost:1944,unit:'两间两晚',room:'精选双床 · 有窗 · 两张 1.2 米床',text:'适合想早起走到如琴湖和花径的人。比漫心府两晚共省 280 元。精选双床不保证湖景。',services:[['班车','平台列有免费班车。住客提过正街和山上索道站接送，地点、班次和退房后能否乘坐须先问前台。'],['店内','24 小时前台、免费寄存、免费洗衣房、健身室和茶室。'],['换住后','24 日可从酒店步行去湖边，25 日游览后须回全季取行李。']],time:'14:00 后入住 · 12:00 前退房',cancel:'22 日 23:00 前可免费取消',dates:[23,25]},
- {id:'mx',c:120040725,tag:'12 月 23–25 日 · 山上首选',name:'庐山牯岭观云漫心府',address:'牯岭镇窑洼路 7 号',tel:'0792-8293888',cost:2224,unit:'两间两晚',room:'心悦高级双床 · 有窗 · 两张 1.2 米床',text:'想少走上坡路，选这里。双床房不保证山景，可以去公共观景台看山城屋顶。',services:[['接送','所查套餐含 08:00–20:00 酒店与牯岭街、运管所、索道山上站之间的接送。先约车，高峰可能要等。'],['店内','24 小时前台、免费行李寄存、洗衣房、干衣机、健身室和咖啡厅。'],['范围','23 日在索道上站接车。庐山高铁站和山脚索道下站均在接送范围外。']],time:'14:00 后入住 · 12:00 前退房',cancel:'22 日 18:00 前可免费取消',dates:[23,25]}
+ {id:'mx',c:120040725,tag:'12 月 23–25 日 · 山上首选',name:'庐山牯岭观云漫心府',address:'牯岭镇窑洼路 7 号',tel:'0792-8293888',cost:2224,unit:'两间两晚',room:'心悦高级双床 · 有窗 · 两张 1.2 米床',text:'想少走上坡路，选这里。双床房不保证山景，可以去公共观景台看山城屋顶。',services:[['接送','所查套餐含 08:00–20:00 酒店与牯岭街、运管所、索道山上站之间的接送。先约车，退房后的接送另问前台。'],['店内','24 小时前台、免费行李寄存、洗衣房、干衣机、健身室和咖啡厅。'],['范围','约车地点为山上的索道上站。庐山高铁站和山脚索道下站均在接送范围外。']],time:'14:00 后入住 · 12:00 前退房',cancel:'22 日 18:00 前可免费取消',dates:[23,25]}
 ];
 $('hotels').innerHTML=[hotels[2],hotels[0],hotels[1]].map(h=>'<article id="hotel-'+h.id+'" class="inn"><div class="tag">'+h.tag+'</div><h3>'+h.name+'</h3><div class="price">'+money(h.cost)+' <span> / '+h.unit+'</span></div><b class="smallp">'+h.room+'</b><p>'+h.text+'</p><div class="service">'+h.services.map(([k,t])=>'<p><b>'+k+'</b>'+t+'</p>').join('')+'</div><p class="fine">'+h.time+'<br>'+h.cancel+'</p><div class="address">'+h.address+'<br><a href="tel:+86'+h.tel.slice(1).replace('-','')+'">+86 '+h.tel.slice(1)+'</a></div><div class="links">'+link('https://hotels.ctrip.com/hotels/'+h.c+'.html','服务及接待政策 ↗')+link(amap(h.name),'高德地图 ↗')+link(tripUrl(h.id,...h.dates),'查 '+h.dates.join('–')+' 日房价 ↗')+'</div></article>').join('');
 function redbook(id,title){
@@ -148,7 +167,8 @@ const notes=[
  ['住宿 · 漫心府','天音','庐山牯岭观云漫心府 华住会测评','6b16098f000000000901fa57','看接送怎么用、公共观景台在哪里。作者住的是山景大床，选双床房时要另看窗外景观。'],
  ['住宿 · 漫心府','发发','庐山住宿之漫心府','6ab66e900000000015007573','这篇讲了走路吃饭不便和私汤房视野的问题。和前一篇放在一起看，能分清哪些体验跟房型有关。'],
  ['住宿 · 全季','易犯困的小羊','庐山山上的全季酒店','6993d1f3000000000b012d57','看湖边环境和一次冬天的入住体验。照片里的露台是另一种房型，订精选双床别按露台预期。'],
- ['交通 · 实走','eoeo','广州出发庐山四天三晚攻略，大巴上下山版','696102c8000000000d00942f','看北门大巴、弯道和雪天关景点的实况。参考 25 日下山路段，乘车点看当天调度。'],
+ ['交通 · 换乘','西耶和昂克','庐山风景区公共交通全攻略','66cfd2be000000001d01a838','看站点示意图，区分山脚接驳、山上观光车和下山大巴。23 日从庐山站出发，57 路则连接九江站和索道下站。'],
+ ['交通 · 实走','eoeo','广州出发庐山四天三晚攻略，大巴上下山版','696102c8000000000d00942f','看北门大巴、弯道和雪天关景点的实况。25 日若改坐大巴可参考，乘车点看当天调度。'],
  ['交通 · 北门','九客公司','如何从九江站到长虹驿站坐车去庐山、东林大佛','6a15ad99000000003601ae6e','可参考九江站地下通道和长虹驿站的位置。25 日从北门下山若改乘班车，先确认终点是否在九江站附近。'],
 ];
 $('notes').innerHTML=notes.map(([tag,by,title,id,why])=>'<article class="post"><span class="id">'+tag+'　/　'+by+'</span><h3>'+title+'</h3><p>'+why+'</p><div class="links">'+redbook(id,title)+'</div></article>').join('');
@@ -192,15 +212,16 @@ const itinerary=[
  ['09:08','G6510 · 香港西九龙 → 深圳北','09:32 抵达。按“便捷换乘”标识去下一程检票口，换乘时间 45 分钟。'],
  ['10:17','G2728 · 深圳北 → 南昌西','14:00 到南昌西，预留 42 分钟站内换乘。'],
  ['14:42','G338 · 南昌西 → 庐山站','15:25 抵达庐山站。出站前查看索道当天运行公告，确认末班时间。'],
- ['15:25','打车到庐山交通索道下站','车程约半小时，四人预留 60 元。<b>进山需实名预约</b>，提前在“一机游庐山”选 23 日入园，索道票另购。'],
- ['16:10','乘交通索道上山','预计 16:00–16:20 到下站。排队前联系漫心府，确认四人在索道上站等车的位置。'],
- ['17:00','入住庐山漫心府','预计 17:00–17:30 到店。先放行李，约好往返牯岭街的接驳车。'],
+ ['15:25','庐山站打车到交通索道下站','四人预留 60 元，车程约半小时。<b>进山需实名预约</b>，提前在“一机游庐山”选 23 日入园，留好购票码。'],
+ ['16:00','在下站窗口买索道票和观光车票','先问“23 日上山，25 日下山，能用同一张往返票吗？”能跨日再买 120 元往返票，否则上行 75 元、下行 65 元分开买。<b>山上观光车另买 70 元票</b>，两天游览共用。<a href="#fareOptions">比较下山方案</a>'],
+ ['16:15','乘索道上山，出站找酒店接车','排队前致电<a href="tel:+867928293888">漫心府前台</a>，报四人和行李件数，确认上站接车点。索道约 7–15 分钟，排队时间另计。'],
+ ['17:00','入住庐山漫心府','放好行李，约往返牯岭街的接驳车。再问清 <a href="#luggage">25 日退房后能否送行李到索道口</a>。'],
  ['18:00','去牯岭街看夜景','记住回酒店的乘车点，尽量在 19:30 前返店。到得晚就缩短逛街时间。','牯岭街']],
  picks:[['lao','从漫心府坐接驳车到牯岭正街，沿平安小吃旁的楼梯上楼。'],['ping','就在私厨楼下。到得晚或楼上等位久，可以问问这里是否还营业。']],
  tip:'冬季索道末班可先按 18:30 参考，以当日公告为准。若晚点或停运，先拨 400-900-6162 确认南门还有上山大巴，再改去南门并通知酒店。'},
  {tag:'湖边西线',title:'沿如琴湖走进花径，午后回山城',stay:2,views:['west1'],times:[
  ['09:00','在漫心府起床','带好证件、水和路上吃的东西，出发前看西线步道开放公告。'],
- ['09:45','去牯岭街换西线观光车','提前约酒店车送到牯岭街，再按当天指引步行到慧远路口等西线乘车点，坐到花径站。'],
+ ['09:45','去牯岭街换西线观光车','约酒店车送到牯岭街，按指引步行至慧远路口，坐西线到花径站。带好回乡证和观光车凭证。若昨天没买票，可在“一机游庐山”购买。'],
  ['10:20','如琴湖畔散步','从花径站走到湖边，沿开放湖岸慢走，无需绕湖一周。','如琴湖'],
  ['11:00','花径和白居易草堂','沿湖走到花径，逛完在附近休息、吃点东西，再往天桥入口走。','花径'],
  ['12:25','天桥入口 → 锦绣谷','确认步道开放、路面干燥后再进入。','锦绣谷'],
@@ -208,18 +229,18 @@ const itinerary=[
  ['15:15','街心公园看红顶别墅','回正街自由活动，想早些休息就联系酒店接车。','街心公园']],
  picks:[['wang','从仙人洞坐车回镇，街心公园对面小巷有入口。'],['lao','沿牯岭正街逛到平安小吃，楼上适合四个人坐下来分菜。']],
  tip:'西线结冰时跳过锦绣谷和仙人洞，在如琴湖、花径的开放平路散步。山里雾浓就提前回正街。'},
- {tag:'东线下山',title:'美庐、含鄱口与芦林湖，下午下山',stay:0,views:['east1','down1'],times:[
- ['09:00','在漫心府起床','先问清往北门的下山车在哪里坐、末班几点开。若当日提前收车，把取行李时间也往前调。'],
- ['09:40','退房，把行李寄存在前台','随身带好证件。确认下午 15:00 能否从牯岭街接回酒店，并记下具体上车点。'],
- ['09:55','乘酒店车到运管所','运管所是山上的观光车站。在这里按现场指引换景区车去美庐。'],
+ {tag:'东线下山',title:'上午游美庐，下午坐索道下山',stay:0,views:['east1','downCable','down1'],times:[
+ ['09:00','在漫心府起床，查索道和路况','确认今日下行索道运行时间。若遇大风或冰雪，先问北门公路是否开放、下山车在哪里坐，再决定游览多久。'],
+ ['09:40','退房寄存行李，约好下午交接','证件和贵重物品随身带。<b>前台确认能送箱子</b>，就约 15:30 在索道上站交接。未确认则提前回店取。<a href="#luggage">查看给前台的问法</a>'],
+ ['09:55','前往运管所观光车站','退房后若仍有酒店车，请前台送到运管所。否则按前台指引自行前往，换景区车到美庐。'],
  ['10:20','参观美庐别墅','<b>入内需预约</b>。建议 22 日在“一机游庐山”约 25 日上午的免费文博通票，进山前办好。没约上就看外观。','美庐'],
  ['11:20','看天气决定是否去含鄱口','按现场调度乘车，车站到观景处还要步行。给往返、休息和等车留出时间。','含鄱口'],
  ['13:30','芦林湖短停，可跳过','有时间就到湖边走走，雾大或等车久就直接回牯岭街。','芦林湖'],
- ['14:00','乘观光车回牯岭街','先找到接车地点，有空再去附近走走。退房后如无酒店接车，提前自行回店。'],
- ['15:00','从牯岭街回漫心府取行李','按约定地点上车，争取 15:30 前拿齐行李，再去景区当天指定的下山车站。'],
- ['16:00','坐下山大巴往北门','按当天安排在小天池站或其他指定站点上车。到北门后打车去九江站旁的汉庭，预计 18:00 左右到店。']],
- picks:[['ping','回到牯岭街后，等酒店接车时可沿正街找这家小店。'],['yi','下山到汉庭放好行李，去站前路新湖庐山国际。选火车站店。']],
- tip:'16:00 是计划乘车时间，末班以当天调度为准。若有冰雪或提前收车，逛完美庐就回酒店取行李，中午下山。'},
+ ['14:00','乘观光车回牯岭街','若要自取行李，直接回漫心府，取好箱子再去索道上站。若酒店已答应送行李，可在正街稍作休息。'],
+ ['15:00','前往索道上站，核对行李','已约送行李就再打电话确认交接点，向站务员问去索道上站的车。争取 15:30 到上站，拿齐行李再进站。'],
+ ['16:00','坐索道下山，打车去九江站旁的汉庭','用往返票的下行段，或现场买 65 元下行票。到索道下站后打车约 40 分钟，目的地选“汉庭九江火车站广场店”。']],
+ picks:[['ping','回到牯岭街后，若已约好酒店送行李，可在正街吃点东西再去索道站。'],['yi','下山到汉庭放好行李，去站前路新湖庐山国际。选火车站店。']],
+ tip:'16:00 是计划下山时间，末班看当日公告。若索道停运，先联系前台改交接地点，拿好行李再坐北门大巴。地图可切换到“北门备选”。'},
  {tag:'九江回港',title:'湖边散步，逛大中路后坐高铁回港',stay:3,views:['town','rail3','hk3'],times:[
  ['09:00','在九江站旁的汉庭起床','出门前收好证件，今天只在老城逛一小段。'],
  ['09:30','退房寄存，打车去甘棠公园','把箱子寄存在前台，记下领取凭证。若出发晚，就直接去大中路。'],
@@ -249,10 +270,11 @@ const views={
  west1:['牯岭西线','west',[lodging(423,80,426,38),['街心公园',436,168,511,154,'庐山牯岭街心公园'],lake,garden,valley,cave],null,'漫心府 → 正街 → 如琴湖、花径 → 锦绣谷 → 仙人洞，乘车回镇'],
  rail2:['跨省高铁','rail',goRail,'255,405 273,380 286,348 294,286 297,242 299,177 335,96 339,47','G2728 深圳北 → 南昌西，换 G338 → 庐山站'],
  rail3:['跨省高铁','rail',railStops.slice().reverse(),railLine,'G2765　九江 13:30 → 深圳北 19:05'],
- up1:['索道上山','cable',[['庐山站',88,179,86,126,'庐山站 高铁站'],['索道下站',419,208,415,146,'庐山交通索道下站'],['索道上站',500,298,490,352,'庐山交通索道上站']],null,'庐山站打车至索道下站 → 乘索道上山 → 上站乘漫心府接驳车'],
+ up1:['索道上山','cable',[['庐山站',88,179,86,126,'庐山站 高铁站'],['索道下站',419,208,415,146,'庐山交通索道下站'],['索道上站',500,298,490,352,'庐山交通索道上站']],null,'庐山站打车至索道下站 → 乘索道上山 → 在索道上站等预约的酒店车'],
  street:['夜游牯岭','west',[lodging(423,80,426,38),street],null,'酒店与牯岭街之间可先约接送，确认返店时间'],
- down1:['北门下山','up',[base,sky,north,jj],null,'酒店取行李 → 当日指定下山站 → 威家北门 → 九江站'],
- east1:['美庐和东线','east',[lodging(326,72,250,56),['运管所',367,135,446,109,'庐山运管所观光车站'],['美庐',350,177,430,193,'庐山美庐别墅'],['含鄱口',370,421,460,421,'庐山含鄱口'],['芦林湖',254,348,175,345,'庐山芦林湖'],['牯岭街',331,124,256,129,'牯岭街心公园']],null,'酒店 → 运管所 → 美庐 → 含鄱口 → 芦林湖 → 牯岭街，回酒店取行李'],
+ downCable:['索道下山','up',[['索道上站',201,415,289,433,'庐山交通索道上站'],['索道下站',158,368,88,338,'庐山交通索道下站'],['汉庭 · 九江站',270,76,163,66,hotels[0].name]],null,'山上索道口拿齐行李 → 索道下站 → 打车去九江站旁的汉庭'],
+ down1:['北门备选','up',[base,sky,north,jj],null,'先取行李 → 当日指定车站（小天池仅作示意）→ 北门换乘中心 → 打车到九江站旁的汉庭'],
+ east1:['美庐和东线','east',[lodging(326,72,326,29),['运管所',367,135,446,109,'庐山运管所观光车站'],['美庐',350,177,430,193,'庐山美庐别墅'],['含鄱口',370,421,460,421,'庐山含鄱口'],['芦林湖',254,348,175,345,'庐山芦林湖'],['牯岭街',331,124,256,129,'牯岭街心公园'],['索道上站',267,81,179,74,'庐山交通索道上站']],null,'酒店 → 运管所 → 美庐 → 含鄱口 → 芦林湖 → 牯岭街 → 索道上站（未约好送箱则先回店）'],
  town:['九江老街','town',[['汉庭 · 九江站',432,376,425,428,hotels[0].name],['甘棠公园',189,257,105,274,'九江甘棠公园'],['李公堤',221,197,304,184,'九江李公堤'],['大中路',219,74,292,66,'九江大中路步行街']],'432,376 309,313 189,257 206,240 221,197 241,158 219,74 325,160 432,376','汉庭 → 甘棠公园 → 李公堤 → 大中路，打车回酒店取行李']
 };
 const geoText={cable:[['柴桑区',218,138],['庐山',365,355]],hk:[['深圳',464,105],['香港',288,286],['大屿山',219,447]],rail:[['南昌',263,97],['赣州',350,249],['广州',177,363],['江西',234,140],['广东',332,389],['福建',471,241]],up:[['九江市区',370,47],['庐山',250,289]],town:[['甘棠湖',141,190],['长江',116,33]],west:[['庐山风景区',455,361]],east:[['牯岭镇',268,229],['庐山风景区',137,276]]};
@@ -272,7 +294,7 @@ function hint(key,j){
  const [label,,,,,q=label,city='九江']=views[key][2][j],hk=city==='香港';
  const url=hk?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):amap(q,city);
  const scene=scenes[label];
- const info=scene?scene.join(' · '):({'香港西九龙':'高铁站与港铁九龙站之间步行预留 15 分钟。','庐山站':'到站后打车去庐山交通索道下站。','索道下站':'上山前核实当日末班时间，备好预约证件。','索道上站':'下索道后到约好的位置等漫心府接车。','运管所':'在此换乘景区观光车，确认前往美庐的方向。','小天池站':'上下山站点以景区当天调度为准。','漫心府':'提前联系前台，确认上车点和接送时间。'}[label]||'点地图编号，查看地点或景点介绍。');
+ const info=scene?scene.join(' · '):({'香港西九龙':'高铁站与港铁九龙站之间步行预留 15 分钟。','庐山站':'到站后打车去庐山交通索道下站。','索道下站':key==='downCable'?'出站后打车去九江站旁的汉庭，也可查 57 路。':'窗口先问往返票能否跨日使用，再买索道和观光车票。','索道上站':key==='up1'?'下索道后到约好的位置等漫心府接车。':'拿齐全部行李再进站。若酒店没确认送箱，先回店自取。','汉庭 · 九江站':'九江站旁住宿，26 日从九江站乘高铁回港。','庐山北门':'乘下山大巴到换乘中心，再打车到汉庭。','运管所':'在此换乘景区观光车，确认前往美庐的方向。','小天池站':'上下山站点以景区当天调度为准。','漫心府':'提前联系前台，确认上车点和接送时间。'}[label]||'点地图编号，查看地点或景点介绍。');
  return '<div><b>'+(j+1)+' · '+q+'</b><small>'+info+'</small></div>'+link(url,hk?'谷歌地图 ↗':'高德地图 ↗');
 }
 function mapBox(item,k){
@@ -286,16 +308,36 @@ const breakdown=[
  ['香港接驳',135,'东涌站与九龙站之间往返，成人八达通单程按 18.7 港元计，四人共 149.6 港元。'],
  ['三晚住宿',hotels[2].cost+hotels[0].cost,'漫心府两间两晚 2,224 元，九江站汉庭两间一晚 413 元。'],
  ['庐山门票',4*160,'12 月 23 日首次入园，成人每人 160 元。'],
- ['上山索道',4*75,'23 日从山脚乘庐山交通索道上山，成人单程每人 75 元。'],
- ['观光车',4*90,'山上游览和北门下山合计每人预留 90 元。购票时说明已乘索道上山，问清下山段是否需补票。'],
- ['当地打车',160,'庐山站到索道下站、北门到九江站各预留 60 元，往返九江老城另留 40 元。'],
+ ['往返索道',4*120,'23 日上山、25 日下山。往返票每人 120 元，先向索道下站窗口核实能否分两天使用。'],
+ ['观光车',4*70,'山上票每人 70 元，7 天有效，24 日走西线、25 日走东线。不含公路上下山。'],
+ ['当地打车',160,'庐山站到索道下站、索道下站到九江站旁的汉庭各预留 60 元，往返九江老城另留 40 元。'],
  ['餐费',960,'四人四天合计，平均每人每天 60 元。合菜和小吃灵活搭配，未计入任何免费餐食。']
 ];
 const total=breakdown.reduce((a,r)=>a+r[1],0);
 $('amount').textContent=money(total);
 $('pp').textContent='人均 '+money(total/4)+' · 人民币';
 $('rows').innerHTML=breakdown.map(([title,n,desc])=>'<tr><td>'+title+'</td><td>'+money(n)+'</td><td>'+desc+'</td></tr>').join('');
-$('totals').innerHTML='<tr><td>共计</td><td><strong>'+money(total)+'</strong></td><td>预算 '+money(10000)+'，余额 '+money(10000-total)+'</td></tr>';
+$('totals').innerHTML='<tr><td>共计</td><td><strong>'+money(total)+'</strong></td><td>预算 '+money(10000)+'，'+(total>10000?'超出 ':'余额 ')+money(Math.abs(10000-total))+'</td></tr>';
+$('busTotal').textContent=money(total+4*(75+90-120-70));
+$('jiTotal').textContent=money(total-hotels[2].cost+hotels[1].cost);
+$('singleTotal').textContent=money(total+4*(75+65-120));
+
+const prepBoxes=Array.from($('prep').querySelectorAll('input'));
+const prepKey='lushan-prep-20261223';
+function updatePrep(save){
+ const done=prepBoxes.filter(box=>box.checked).map(box=>box.value);
+ $('prepCount').textContent='已完成 '+done.length+' / '+prepBoxes.length;
+ if(save){
+  try{localStorage.setItem(prepKey,JSON.stringify(done))}
+  catch{$('prepHint').textContent='当前浏览器无法保存勾选，刷新后进度可能丢失。'}
+ }
+}
+try{
+ const done=JSON.parse(localStorage.getItem(prepKey));
+ if(Array.isArray(done))prepBoxes.forEach(box=>{box.checked=done.includes(box.value)});
+}catch{}
+$('prep').addEventListener('change',()=>updatePrep(true));
+updatePrep(false);
 let d=0,m=0;
 function nearList(item,print){
  return '<div class="nearby"'+(print?'':' id="nearby"')+'><div class="between"><h4>今天顺路吃什么</h4><a href="#food">全部餐厅 ↓</a></div>'+item.picks.map(([key,where])=>{
